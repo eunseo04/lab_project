@@ -217,3 +217,9 @@ B3의 영구 보류와 cross-host observation 거부를 수정했다. 기존 SG 
 공개 개발 seed `788380683`의 노출 이력은 원시 출력이 없는 checkout에서도 확인된다. 새 final/transfer 등록에서는 거부하고, development/reproduction에서는 노출된 재사용으로 기록한다.
 
 학습된 Pool에 인터페이스가 기록되지 않은 경우 원래 학습 manifest와 체크포인트의 조건을 확인한다. 따로 보관한 과거 Pool에는 원본 manifest 경로와 SHA256을 등록할 수 있다. 후보 검증과 final/transfer, 학습 완료 근거가 없는 대조 실행은 공통 보고 경로에서 구분한다. rollout 완료 수는 실제로 짝이 맞고 보상 차이가 유한한 seed만 센다.
+
+## 2026-12-04 기본 ACD / 전원 LLM 평가 확인
+
+기존 Qwen3-8B BF16 B0 혼합팀은 FiniteState 6개 시드(설정 3그룹)와 Aggressive 1개 시드가 측정돼 있다. Stealthy·Impact·Degrade 및 전원 LLM의 완료 실측은 없다. 기존 점수는 추가 관찰 이력·행동 계약이 있는 설정이므로 모델만 교체한 원본 프롬프트 평가와 구분한다. [에피소드별 시드·보상·원시 기록 검증과 실행 상태](docs/acd_qwen3_8b_evaluation_20261204.md)를 저장했다.
+
+`research_configs/acd-qwen3-8b.yaml`과 `scripts/run_acd_qwen_matrix.py`는 추가 Skill/관찰 이력 없이 혼합팀/전원 LLM × 다섯 Red × 두 에피소드를 별도로 평가한다. 기존 compute PID가 없는 빈 GPU만 사용한다. 이번 실행은 GPU 4장 모두 다른 사용자 작업이 점유해 `deferred_no_free_gpu`로 종료했고 **새 Qwen 실측은 0회**다. 전원 LLM의 실제 CybORG 연결은 CPU 테스트 모델로 확인했으며 성능 점수로 세지 않는다.

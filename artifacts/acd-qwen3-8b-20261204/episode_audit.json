@@ -1,0 +1,1987 @@
+{
+  "schema": "acd-episode-audit-v1",
+  "audited_at_kst": "2026-12-04T03:51:03.001038+09:00",
+  "scope": "Saved local episode records and raw trace arithmetic; no new Qwen inference.",
+  "passed": true,
+  "manifests_scanned": 46,
+  "verified_unique_episodes": 37,
+  "duplicate_copies": [
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B3-finite-train/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B3-finite-train/episode-0001.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/episode-0001.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-pilot-20261125-2e88f039/runs/B2-finite-train/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-pilot-20261125-2e88f039/runs/B2-finite-train/episode-0001.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/episode-0001.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-resume-20261125-ea06ba64/runs/B0-finite-evaluate-201000/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B0-finite-evaluate-201000/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-resume-20261125-ea06ba64/runs/B0-finite-evaluate-201001/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B0-finite-evaluate-201001/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-resume-20261125-ea06ba64/runs/B1-finite-evaluate-201000/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B1-finite-evaluate-201000/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-resume-20261125-ea06ba64/runs/B1-finite-evaluate-201001/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B1-finite-evaluate-201001/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-resume-20261125-ea06ba64/runs/B2-finite-evaluate-201000/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-evaluate-201000/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-resume-20261125-ea06ba64/runs/B2-finite-evaluate-201001/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-evaluate-201001/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-resume-20261125-ea06ba64/runs/B2-finite-train/episode-0000.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/one-gpu-resume-20261125-ea06ba64/runs/B2-finite-train/episode-0001.json",
+      "same_trace_as": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/episode-0001.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B3-finite-train/episode-0000.json",
+      "same_trace_as": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-train/episode-0000.json",
+      "counts_as_new_episode": false
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B3-finite-train/episode-0001.json",
+      "same_trace_as": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-train/episode-0001.json",
+      "counts_as_new_episode": false
+    }
+  ],
+  "baseline_coverage": [
+    {
+      "composition": "hybrid",
+      "red": "finite",
+      "verified_completed_episodes": 6,
+      "seeds": [
+        201000,
+        201001,
+        211000,
+        211001,
+        1509568777,
+        1932869656
+      ],
+      "paper_prompt_episodes": 0,
+      "paths": [
+        "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B0-finite-evaluate-201000/episode-0000.json",
+        "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B0-finite-evaluate-201001/episode-0000.json",
+        "research_outputs/required-b0-b3-real-88362444/runs/B0-finite-evaluate-1509568777/episode-0000.json",
+        "research_outputs/required-b0-b3-real-88362444/runs/B0-finite-evaluate-1932869656/episode-0000.json",
+        "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-finite-evaluate-211000/episode-0000.json",
+        "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-finite-evaluate-211001/episode-0000.json"
+      ]
+    },
+    {
+      "composition": "hybrid",
+      "red": "aggressive",
+      "verified_completed_episodes": 1,
+      "seeds": [
+        215000
+      ],
+      "paper_prompt_episodes": 0,
+      "paths": [
+        "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-aggressive-evaluate-215000/episode-0000.json"
+      ]
+    },
+    {
+      "composition": "hybrid",
+      "red": "stealthy",
+      "verified_completed_episodes": 0,
+      "seeds": [],
+      "paper_prompt_episodes": 0,
+      "paths": []
+    },
+    {
+      "composition": "hybrid",
+      "red": "impact",
+      "verified_completed_episodes": 0,
+      "seeds": [],
+      "paper_prompt_episodes": 0,
+      "paths": []
+    },
+    {
+      "composition": "hybrid",
+      "red": "degrade",
+      "verified_completed_episodes": 0,
+      "seeds": [],
+      "paper_prompt_episodes": 0,
+      "paths": []
+    },
+    {
+      "composition": "all_llm",
+      "red": "finite",
+      "verified_completed_episodes": 0,
+      "seeds": [],
+      "paper_prompt_episodes": 0,
+      "paths": []
+    },
+    {
+      "composition": "all_llm",
+      "red": "aggressive",
+      "verified_completed_episodes": 0,
+      "seeds": [],
+      "paper_prompt_episodes": 0,
+      "paths": []
+    },
+    {
+      "composition": "all_llm",
+      "red": "stealthy",
+      "verified_completed_episodes": 0,
+      "seeds": [],
+      "paper_prompt_episodes": 0,
+      "paths": []
+    },
+    {
+      "composition": "all_llm",
+      "red": "impact",
+      "verified_completed_episodes": 0,
+      "seeds": [],
+      "paper_prompt_episodes": 0,
+      "paths": []
+    },
+    {
+      "composition": "all_llm",
+      "red": "degrade",
+      "verified_completed_episodes": 0,
+      "seeds": [],
+      "paper_prompt_episodes": 0,
+      "paths": []
+    }
+  ],
+  "baseline_summaries": [
+    {
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "interface": {
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "skip_busy_policy": true
+      },
+      "n": 2,
+      "generation": {
+        "max_tokens": 192,
+        "temperature": 1.0
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seeds": [
+        1509568777,
+        1932869656
+      ],
+      "returns": [
+        -257.0,
+        -191.0
+      ],
+      "mean_return": -224.0,
+      "sample_stdev": 46.66904755831214,
+      "mean_episode_seconds": 696.5282382353907
+    },
+    {
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "interface": {
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "skip_busy_policy": true
+      },
+      "n": 2,
+      "generation": {
+        "max_tokens": 192,
+        "temperature": 1.0
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seeds": [
+        201000,
+        201001
+      ],
+      "returns": [
+        -232.0,
+        -209.0
+      ],
+      "mean_return": -220.5,
+      "sample_stdev": 16.263455967290593,
+      "mean_episode_seconds": 678.5927967805183
+    },
+    {
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "aggressive",
+      "interface": {
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "skip_busy_policy": true
+      },
+      "n": 1,
+      "generation": {
+        "max_tokens": 192,
+        "temperature": 1.0
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seeds": [
+        215000
+      ],
+      "returns": [
+        -277.0
+      ],
+      "mean_return": -277.0,
+      "sample_stdev": null,
+      "mean_episode_seconds": 663.7298517590389
+    },
+    {
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "interface": {
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "skip_busy_policy": true
+      },
+      "n": 2,
+      "generation": {
+        "max_tokens": 192,
+        "temperature": 1.0
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seeds": [
+        211000,
+        211001
+      ],
+      "returns": [
+        -184.0,
+        -144.0
+      ],
+      "mean_return": -164.0,
+      "sample_stdev": 28.284271247461902,
+      "mean_episode_seconds": 674.4939798584674
+    }
+  ],
+  "episodes": [
+    {
+      "path": "research_outputs/b2-curve-real-1adaa261/runs/B2-finite-train/episode-0000.json",
+      "manifest": "research_outputs/b2-curve-real-1adaa261/runs/B2-finite-train/manifest.json",
+      "episode_sha256": "f82a1f2b514ba680906672383bad1eab1e2d90fc6e2460c4a1ef412aa384555f",
+      "manifest_sha256": "0fa06c409b4a4d444ba0fc72fbc95b08f00259c74fc5e2078756e93bbc577585",
+      "stage": "train",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "eval",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "702d373e317f28f84969a7e695f549642bbe92346ab5a4afb4800da8d473a0de",
+      "seed": 713075,
+      "joint_return": -188.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 863.6352470128331,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "f00349c444524bade60d02e955c99057b1d3bccba0c7c3ff78b49af5254ab04a",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 328
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/b2-curve-real-1adaa261/runs/B2-finite-train/episode-0001.json",
+      "manifest": "research_outputs/b2-curve-real-1adaa261/runs/B2-finite-train/manifest.json",
+      "episode_sha256": "b4f22c542a69db6ae58c6856b15cc0542a18a6d30fbd8e6b268e54361ba62c7d",
+      "manifest_sha256": "0fa06c409b4a4d444ba0fc72fbc95b08f00259c74fc5e2078756e93bbc577585",
+      "stage": "train",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "eval",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "702d373e317f28f84969a7e695f549642bbe92346ab5a4afb4800da8d473a0de",
+      "seed": 644487942,
+      "joint_return": -147.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 912.574161564,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "86bfe97b0d3d7863c0f780f5bfa509c1d4ff2ef41685350ccf0ffd9d49b7972e",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 354
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/b2-curve-real-29f75d76/runs/B2-finite-train/episode-0000.json",
+      "manifest": "research_outputs/b2-curve-real-29f75d76/runs/B2-finite-train/manifest.json",
+      "episode_sha256": "7cf59a5ff465b20619d6b88968a60c2251483a183859b4f41499c2ccd52f7dd1",
+      "manifest_sha256": "2630ca0193a6325280f2c2d90c56009e9eaecb1570a999da9fc435ecececbdee",
+      "stage": "train",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "eval",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "702d373e317f28f84969a7e695f549642bbe92346ab5a4afb4800da8d473a0de",
+      "seed": 2126474424,
+      "joint_return": -227.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 890.580934900092,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "b2333dece9815196cbdb19e705f20025f56bab7306266dabd2a39f6b02255a92",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 333
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/b2-curve-real-29f75d76/runs/B2-finite-train/episode-0001.json",
+      "manifest": "research_outputs/b2-curve-real-29f75d76/runs/B2-finite-train/manifest.json",
+      "episode_sha256": "7bc0ca26bea084ab173ca351f6bc35e191bb8792fc344eabcb5cc3024e9527f0",
+      "manifest_sha256": "2630ca0193a6325280f2c2d90c56009e9eaecb1570a999da9fc435ecececbdee",
+      "stage": "train",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "eval",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "702d373e317f28f84969a7e695f549642bbe92346ab5a4afb4800da8d473a0de",
+      "seed": 1440523458,
+      "joint_return": -141.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 922.6936867949553,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "3d869f0d7f27a946eb25a056dafbcea3b3cd9675598a5a1c053559417fe7e69d",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 363
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B0-finite-evaluate-201000/episode-0000.json",
+      "manifest": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B0-finite-evaluate-201000/manifest.json",
+      "episode_sha256": "14f907ca66dc02280f98800de7959c4feee968133900a93b3727c6f8de2ea80e",
+      "manifest_sha256": "2918173341eeb3ef69c8b705e181221f22a199c7ffdbf9749e1a5d1f9e4f8cca",
+      "stage": "eval",
+      "arm": "E0",
+      "label": "B0",
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seed": 201000,
+      "joint_return": -232.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 681.1051141610369,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "3a1b86ada9fa575ad903756601d4be78c3fb29f936e54134479b721452ca5595",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 373
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B0-finite-evaluate-201001/episode-0000.json",
+      "manifest": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B0-finite-evaluate-201001/manifest.json",
+      "episode_sha256": "ea96c11bfe7201b822a6f751d63009bf552afb9d187c5c0968752a474cd33fce",
+      "manifest_sha256": "d19794672b125de8c104dd14a43b320595d0d7e6fb54879eb782c61ad6ff2d44",
+      "stage": "eval",
+      "arm": "E0",
+      "label": "B0",
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seed": 201001,
+      "joint_return": -209.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 676.0804793999996,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "e0e981dc915033b7d723bbe4867b51aefbb9d4ee2cfdee3e9a1cadbc4f54b1b4",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 397
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B1-finite-evaluate-201000/episode-0000.json",
+      "manifest": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B1-finite-evaluate-201000/manifest.json",
+      "episode_sha256": "8e719e59f2926e3c235d0ec052bbd14eb38c2c26274d6752e4c72d3de9afb66b",
+      "manifest_sha256": "0cafdcca3ab78de09d14c0ee9fd52b93ff4a483394eb2096d72743b85356653f",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1",
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seed": 201000,
+      "joint_return": -130.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 901.3198563349433,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "6fe1f4277b965b5e0f966424301476738c9b60b2e1aa198a92072206517ec08d",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 358
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B1-finite-evaluate-201001/episode-0000.json",
+      "manifest": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B1-finite-evaluate-201001/manifest.json",
+      "episode_sha256": "717436b118f679f808764ea05742cbc0781abb930352ef2ab2928c34eb750c46",
+      "manifest_sha256": "1144cbcd3486e7553948286395984532b3297d28d3c5fec7537a2f787a757af2",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1",
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seed": 201001,
+      "joint_return": -211.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 913.0646502231248,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "15e0f052e700a70deb5c94636fe268fca61d0c009346d0363a89225513d0561f",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 371
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-evaluate-201000/episode-0000.json",
+      "manifest": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-evaluate-201000/manifest.json",
+      "episode_sha256": "d370eb9c61b8b58025d811c9e83fdbec082a417c5f25c180458093759dc56e56",
+      "manifest_sha256": "afdf8b3c056924b17918741556406ff79d9284449f2579363fb1a22229e236ee",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seed": 201000,
+      "joint_return": -184.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 903.403719878057,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "b87af078df86f6328fb843fa624d036c3ebe58fc184dd2f5a901389112a42f7d",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 351
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-evaluate-201001/episode-0000.json",
+      "manifest": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-evaluate-201001/manifest.json",
+      "episode_sha256": "39eb55b40a511c662a2c9666a28c54b9583f5ad8fe7cdc9f7504c4e8e2ef772a",
+      "manifest_sha256": "d5a4747d28487636e58bc85acaabaf16c3076b5f6b84deabbdebb78e87045e5d",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seed": 201001,
+      "joint_return": -190.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 956.1950913961045,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "8e9c9fc413e3f6d1456623c9f88ce92b68a0e3c5cd9cf0556c50d0f17637b36c",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 391
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/episode-0000.json",
+      "manifest": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/manifest.json",
+      "episode_sha256": "709c6fc7ca07e5671dd1e537b7c640bff9e2b1b69f60b74af13a3427582e5a8a",
+      "manifest_sha256": "0bffd1843075ddb63de1f5422b09dd616e15488310244110305ed662804a3692",
+      "stage": "train",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "eval",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seed": 91000,
+      "joint_return": -293.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 880.5952431880869,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "4acce4a14d5e890c180afcf78d3a960cca2ea3e8b69c549a417ad6c3984db348",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 347
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/episode-0001.json",
+      "manifest": "research_outputs/one-gpu-b3-20261125-a76cb30e/runs/B2-finite-train/manifest.json",
+      "episode_sha256": "4914f57ea1369171f37be276f3e09260ecc5249e853af894122171008d373e65",
+      "manifest_sha256": "0bffd1843075ddb63de1f5422b09dd616e15488310244110305ed662804a3692",
+      "stage": "train",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "eval",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seed": 91001,
+      "joint_return": -139.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 975.8797319680452,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "3f878206662b0240f967fe3e9584a5810f6d776f229993a83c4a2a237ffe0a57",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 399
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B0-finite-evaluate-1509568777/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B0-finite-evaluate-1509568777/manifest.json",
+      "episode_sha256": "76d2a0b05a59f1d1ca5c2fce0af902cb085f2417a73f10a7e70c69ee4a7d113e",
+      "manifest_sha256": "9b2e22ee38bbbf6d0559e72598b4438908bdd26bdcc6c3960f2e9bf158a4d5f7",
+      "stage": "eval",
+      "arm": "E0",
+      "label": "B0",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1509568777,
+      "joint_return": -257.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 697.1878246688284,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "02a4addbefe3cdaa639b23feecfb1e0c0e1eb9ac1de5f66fac45459d07f7154f",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 376
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B0-finite-evaluate-1932869656/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B0-finite-evaluate-1932869656/manifest.json",
+      "episode_sha256": "b11d426291efb9e1ff4b5487af811e081fadd524b1b491a200c8a500a40b8de9",
+      "manifest_sha256": "a8769c74054819dac22a26b2c6a960b10135e66b9cd0f7581e79362288725588",
+      "stage": "eval",
+      "arm": "E0",
+      "label": "B0",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1932869656,
+      "joint_return": -191.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 695.8686518019531,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "f1c8e3f42848e5652cab6c39dfae75b083ee560bd0d6c9b97befbd8c61ab95d4",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 375
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B1-finite-evaluate-1509568777/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B1-finite-evaluate-1509568777/manifest.json",
+      "episode_sha256": "bc28b55e88bfb38d5251c08c37bd8c2af982540ba4c8689b1d08a12f75f9ebf9",
+      "manifest_sha256": "ff78801bf2e08cf2b70c217c02203e68fb90b1fa820f6f3fdfabce1d5f68e947",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1509568777,
+      "joint_return": -186.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 888.4399855080992,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "a9f0886a6a4d1d81ec4ca7e14c2d56b09803af91309ee8d79dfeb7ddfc4dd708",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 347
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B1-finite-evaluate-1932869656/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B1-finite-evaluate-1932869656/manifest.json",
+      "episode_sha256": "5aad759adc61800c613fd20228517af093bd57dd749fdd779006ed139bd99946",
+      "manifest_sha256": "3d86b7cdc79772deb6dbea49ab949b546449f6938792aec996b6e3f6d813a87b",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1932869656,
+      "joint_return": -119.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 990.6630606360268,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "41623e595717a5e081198a7220c7ecedcf7f74597804421198a09366b1dceb23",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 384
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-evaluate-1509568777/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-evaluate-1509568777/manifest.json",
+      "episode_sha256": "3c422c585d74e2a22d54a20dfd4bc946eedc9bd0bd5d6d669f85d8b4db240c27",
+      "manifest_sha256": "fb4d45dd3f9a9e66541c648c39629d2e0d5db7fa8cca5ab51a3b865105f4af15",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1509568777,
+      "joint_return": -178.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 894.6721913530491,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "90442e5db2233913c8b2cd16067c7b766dee848da37d75473c5816117dc45a4c",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 341
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-evaluate-1932869656/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-evaluate-1932869656/manifest.json",
+      "episode_sha256": "d3e3654e8fcd8557892f71f3c5c6355560340bb08f46686be533ba5ced6e49a3",
+      "manifest_sha256": "ae1ee9ca77e6370e0fcfba42d35489df1a878e1d72e1d2ba55c5276a84649150",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1932869656,
+      "joint_return": -120.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 995.7101556081325,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "1ff9296a24a2bfb410500b1bab259e677f55bb575757cc1aef2db8c3dbb6db36",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 391
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-train/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-train/manifest.json",
+      "episode_sha256": "48d60845b6e00334ee1ed835206ccf5637bf79b5476e0d2a3f83230aee46e057",
+      "manifest_sha256": "b12611a8b5451a6f9cbce026a81d014faf626759350d11cada60750523dc724b",
+      "stage": "train",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "eval",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1472770597,
+      "joint_return": -236.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 975.2976076931227,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "5cebcf90a2c302a2876ad443c30365b27f7bc5968aef77ca5585183a268527ee",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 383
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-train/episode-0001.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B2-finite-train/manifest.json",
+      "episode_sha256": "df4d3a18a96c9f4eb84dfe98b975cfe6816929e1744fd5d7fd2d889bc8064b91",
+      "manifest_sha256": "b12611a8b5451a6f9cbce026a81d014faf626759350d11cada60750523dc724b",
+      "stage": "train",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "eval",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 45322659,
+      "joint_return": -124.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 910.7290425759275,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "f4b692a88fbd11c1106b07f6b3e4bdd2492f308dbdb1642a006df7cfb322454a",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 355
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B3-finite-evaluate-1509568777/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B3-finite-evaluate-1509568777/manifest.json",
+      "episode_sha256": "ee2afa89ee0f0a413f88f0cac26fd263c56d2887d05e44e72ecacce48248fa90",
+      "manifest_sha256": "1c384bd83a320a879eaef5fd88fd98f8a2d838c0f898042b23fa668474480601",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B3",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1509568777,
+      "joint_return": -186.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 884.2286221450195,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "73d825b2b403441b724409a7f05ce12e3ad1b9e18b86c06fef23ba2872321161",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 347
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/required-b0-b3-real-88362444/runs/B3-finite-evaluate-1932869656/episode-0000.json",
+      "manifest": "research_outputs/required-b0-b3-real-88362444/runs/B3-finite-evaluate-1932869656/manifest.json",
+      "episode_sha256": "cf1d50522c5f54fe2fc5d9528dad6e1d685277ec665719c0183321da92ea6145",
+      "manifest_sha256": "91474000f55bd78281b9f5710cd24712da1d152d83eed1d37f8091f440c84c90",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B3",
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seed": 1932869656,
+      "joint_return": -119.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 980.8425950601231,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "d9104c6364defbfbc48645a0ce18bcd183ccb421039bcc3a59ed33a8158602d2",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 384
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/selector-pilot-23071375/runs/B1-finite-evaluate-788380683/episode-0000.json",
+      "manifest": "research_outputs/selector-pilot-23071375/runs/B1-finite-evaluate-788380683/manifest.json",
+      "episode_sha256": "dde3330eda4b72090c549bcf5d7a5c6c086adbb3b079fe37c168c09513517f49",
+      "manifest_sha256": "efed9311754fc2202318ad578a94bc2ce4d2a5f3bbf289514596a5036f51dcd7",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1",
+      "version": "cage4-static-selector-pilot-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "exploratory_frozen_pilot",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "671d5a41539f9272ac298fd9801f938836ceb81e57c06374735fef7bd4e313b8",
+      "seed": 788380683,
+      "joint_return": -121.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 906.6899530859664,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "7d72eca38ddd5a61340d07c368800a802dcc564a86f2184ce377ce96f7891e99",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 338
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/selector-pilot-23071375/runs/B1-selector-contract-finite-evaluate-788380683/episode-0000.json",
+      "manifest": "research_outputs/selector-pilot-23071375/runs/B1-selector-contract-finite-evaluate-788380683/manifest.json",
+      "episode_sha256": "c527cfa5a3488a5afaa91a83e298db964e64762c7476a908ec5500e5e811a3a1",
+      "manifest_sha256": "5a981d3d69c7f0f7624bc7c02a8c56c01100b67808599af4ff0ece1221f8d77f",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1-selector-contract",
+      "version": "cage4-static-selector-pilot-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "exploratory_frozen_pilot",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "671d5a41539f9272ac298fd9801f938836ceb81e57c06374735fef7bd4e313b8",
+      "seed": 788380683,
+      "joint_return": -122.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 899.1521180821583,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "b05199405e84524b5f4f33a9ac013378610bf3e6c5ea0906757c49145d05d0c1",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 355
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/fixed-update/rollout-verification/episodes/1dbdfd302d0c1f1a3ab8f72e05f7a14f73f999d802acbcd5a33615921c8731f3/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/fixed-update/rollout-verification/episodes/1dbdfd302d0c1f1a3ab8f72e05f7a14f73f999d802acbcd5a33615921c8731f3/manifest.json",
+      "episode_sha256": "5eea2220d05c0dfaca5c1e6729addd1be19b508f9cb42fc84f787dd785051094",
+      "manifest_sha256": "db897b437e2e2167008bc315d816587df40b60759f896af7e045d91c45cdf50e",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2-ASV-SSV-RV-screen",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "rollout",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 213000,
+      "joint_return": -158.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 939.5722737591714,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "f10151fd302eb6ca16215066178daaa3ec73e103c5fed12acc5cff819e3ede41",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 351
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/fixed-update/rollout-verification/episodes/3a783cd14aacfe88e4ac75c5de8b79c31603918c5ad9fc84f24d5446ce3546cd/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/fixed-update/rollout-verification/episodes/3a783cd14aacfe88e4ac75c5de8b79c31603918c5ad9fc84f24d5446ce3546cd/manifest.json",
+      "episode_sha256": "f7f3dbec15a1db531aa47f4856bc297c4134f09f771b0506b496c4dff1471d00",
+      "manifest_sha256": "e5c238dc9ff45cdcedf4aaf21ddf129b819a98f343a054b7d5da67ed2c01e766",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2-ASV-SSV-RV-screen",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "rollout",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 213001,
+      "joint_return": -107.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 901.3126717959531,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "022b40fc9f4c65aad1e28eca0450bac10fc41b36ccaf0c84b1b9a78ce68eecac",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 364
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/fixed-update/rollout-verification/episodes/ab04b5ecfdff5878adc3ac31eb467cab383615a7742eedbe56a3fa5165152891/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/fixed-update/rollout-verification/episodes/ab04b5ecfdff5878adc3ac31eb467cab383615a7742eedbe56a3fa5165152891/manifest.json",
+      "episode_sha256": "c320b12a23f3b1e77267d9c504eeb4def0f7f77a04678229246454c394ab1ff1",
+      "manifest_sha256": "ce3631fbd289fd6aa76e3288e627248cfe9047533cba58d8a51ed6d985896112",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2-ASV-SSV-RV-screen",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "rollout",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 213000,
+      "joint_return": -173.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 901.9090402200818,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "a916c58ecd41ae4332f80d2d02ea419a1261aa42dad2719fbb5adb6eeb3c6fe0",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 358
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/fixed-update/rollout-verification/episodes/f66bcab4544ac67c85107786ca73b37de0606dce373b9f573402089167cc559b/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/fixed-update/rollout-verification/episodes/f66bcab4544ac67c85107786ca73b37de0606dce373b9f573402089167cc559b/manifest.json",
+      "episode_sha256": "99faecbaaa2e1acf29e774e385962ff8ed37492d2a522bb601e9d4d231456fe1",
+      "manifest_sha256": "e77665831cc0c53ae604c93a591195970455c45a4b91c9bfd9a44df0f5b2fc09",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2-ASV-SSV-RV-screen",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "rollout",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 213001,
+      "joint_return": -142.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 460.0099179970566,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "9d7670bf9c7a9c01a3c274a8a7ed447519048b52dc48aa95335a4aa9b4ef199b",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 380
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-aggressive-evaluate-215000/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-aggressive-evaluate-215000/manifest.json",
+      "episode_sha256": "a659d8a62c8700ef08a6d099bbc5794504e32d64f5a3ab6756859e6edadf4914",
+      "manifest_sha256": "612e5f29fafbd461468492b4be375e9b8db657bdb6c1a8ad9e87bd98f6fe79bf",
+      "stage": "eval",
+      "arm": "E0",
+      "label": "B0",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "aggressive",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 215000,
+      "joint_return": -277.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 663.7298517590389,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "696c0d87fe294c108916559e03801d3c33d8a0d61f93d7e8382952633edf9d0e",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 382
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-finite-evaluate-211000/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-finite-evaluate-211000/manifest.json",
+      "episode_sha256": "aa1983a6757a3b6aa80485399f5d91aae941804c6458ff8c50baaa24d4f135b7",
+      "manifest_sha256": "2bbf95f223041dc124684ab62458cdd8935c78be83011db1b909359ca0a70093",
+      "stage": "eval",
+      "arm": "E0",
+      "label": "B0",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 211000,
+      "joint_return": -184.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 705.9185983599164,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "2ef0e40312cf367457c1f6be3ef840ee72d65f1980bb7c565b689f729a0b7ad4",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 389
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-finite-evaluate-211001/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B0-finite-evaluate-211001/manifest.json",
+      "episode_sha256": "f62cc19495d351e1d4afed32ea4561412a64f7cf155f5c71fd9613122090e0f8",
+      "manifest_sha256": "baeb5b173faaf871fe443623e8ae0369c3c758c9abd9e7334bee3f8f5bfc6f9f",
+      "stage": "eval",
+      "arm": "E0",
+      "label": "B0",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 211001,
+      "joint_return": -144.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 643.0693613570184,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "2cb5df930ed707f274f88fd605f0565a41d683dddb6c04fcf808af028235b9b4",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 354
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B1-aggressive-evaluate-215000/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B1-aggressive-evaluate-215000/manifest.json",
+      "episode_sha256": "e122bfaf0cec1be609406b7b704afe3b76bec1b1094cf8e58e118a305215735f",
+      "manifest_sha256": "3fb565c979c35330b164b6f37141332c9ee83797d89eda78a663e8fdcfdb1c21",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "aggressive",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 215000,
+      "joint_return": -184.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 928.9875605329871,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "b5fbd2988cc70a6e409be15c5e7b5e6bae79dec02959fbc2f96555969ee24d60",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 377
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B1-finite-evaluate-211000/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B1-finite-evaluate-211000/manifest.json",
+      "episode_sha256": "b38c8746bf997a153c560b0c86402886b3227e6bb90f4dd8e935fef2ba74ecf9",
+      "manifest_sha256": "74af30dfa90cfb65c779d825b7b79b70b8d5c248de8e97d2721e1c5ca1f57422",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 211000,
+      "joint_return": -201.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 926.2352467158344,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "35736bc5047f8f7559b918c04d0b3cd52f316a429c6e2dad43cda64ba4ab9828",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 368
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B1-finite-evaluate-211001/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B1-finite-evaluate-211001/manifest.json",
+      "episode_sha256": "4a6dd95301c670802c42c70de5a8c9e4b8d56a9aeccfb900f7fcdc669e0fc4ab",
+      "manifest_sha256": "ed83dd41a0768586ccf918805b7b609a5384744d5e6f6b94ab8fb7e1d250b82f",
+      "stage": "eval",
+      "arm": "E1",
+      "label": "B1",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 211001,
+      "joint_return": -185.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 942.0662292619236,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "0bcc7244d625a986a72077dda144946159f7aa1f5f52a151d8e56a7fa83514c3",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 375
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B2-aggressive-evaluate-215000/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B2-aggressive-evaluate-215000/manifest.json",
+      "episode_sha256": "57fbf7ee260e74ea7862d58249988ef1eb3b7907f4427723ad8d785758225444",
+      "manifest_sha256": "0711a15bdac1a8e19be7400791dae8868da3dc7bc68d06e4a3ae8f1e72e44b4b",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "aggressive",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 215000,
+      "joint_return": -262.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 873.047432071995,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "dbf68ae56288ef530e76121fb515ef96f613ab7d5840d882e0eec2006609fdd7",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 323
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B2-finite-evaluate-211000/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B2-finite-evaluate-211000/manifest.json",
+      "episode_sha256": "2cd5ee369cdffd05b612f08ef5c548261995c0d8956571d0698541a62aaf2d00",
+      "manifest_sha256": "8589fc2fa7eb07f3ab99dffe23e4fe417d6ecc422a86d1c9b98484205696af4b",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 211000,
+      "joint_return": -223.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 956.750117180869,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "1f9cddfa65c1ec7242a4ab1991bb7046df636ad93efc9688d00eae58de34e238",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 387
+      },
+      "team_reward_verified": true
+    },
+    {
+      "path": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B2-finite-evaluate-211001/episode-0000.json",
+      "manifest": "research_outputs/support-shift-v1-fixed-20261125-482fd17e/runs/B2-finite-evaluate-211001/manifest.json",
+      "episode_sha256": "bef0987b08f7f9daf18087d0fd3770da9236067754dae43032f1fbc5493688af",
+      "manifest_sha256": "0f558ee690d0e3ef8b96cdf079dcdd65c612872860c8743d282fd6578aab2092",
+      "stage": "eval",
+      "arm": "E2",
+      "label": "B2",
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "evaluation_role": "frozen_test",
+      "generation": {
+        "temperature": 1.0,
+        "max_tokens": 192
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seed": 211001,
+      "joint_return": -180.0,
+      "steps_requested": 500,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "execution_time_s": 958.3343699101824,
+      "model": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "bfloat16",
+        "weights_frozen": true,
+        "backend": "transformers"
+      },
+      "interface": {
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "skip_busy_policy": true
+      },
+      "trace_sha256": "30de46e3c714c643a8a1fd1c707ee95179da7eb397e04cb4b07ffee4d7c52aaa",
+      "trace_rows": 2495,
+      "llm_invocations": {
+        "blue_agent_4": 385
+      },
+      "team_reward_verified": true
+    }
+  ],
+  "incomplete_episodes": [
+    {
+      "path": "research_outputs/support-shift-v1-20261125-f06f0fed/fixed-update/rollout-verification/episodes/fb312379589e0f9658089c0583120195ec843e6a87c8016b0b921935ba38715a/episode-0000.partial.jsonl",
+      "seed": 213000,
+      "composition": "hybrid",
+      "red": "finite",
+      "counts_as_completed": false
+    }
+  ],
+  "excluded": [
+    {
+      "path": "research_outputs/acd-alignment-cpu-1614c9e0/runs/B4-frozen-cpu-smoke/episode-0000.json",
+      "reason": "not_completed_real_cage4"
+    },
+    {
+      "path": "research_outputs/acd-alignment-cpu-2f29f7e6/runs/B4-frozen-cpu-smoke/episode-0000.json",
+      "reason": "not_completed_real_cage4"
+    }
+  ],
+  "verification_failures": []
+}
