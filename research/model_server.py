@@ -51,6 +51,11 @@ def serve(args):
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
     from research.progress import Journal,digest,TaskInProgress
     torch.set_num_threads(2)
+    memory_fraction = getattr(args, 'cuda_memory_fraction', None)
+    if memory_fraction is not None:
+        if not 0 < memory_fraction <= 1:
+            raise ValueError('CUDA memory fraction must be in (0, 1]')
+        torch.cuda.set_per_process_memory_fraction(memory_fraction, device=0)
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=torch.bfloat16,
         local_files_only=True, attn_implementation="sdpa").to("cuda:0")
@@ -308,6 +313,8 @@ if __name__ == "__main__":
     p.add_argument("--max-context", type=int, default=24576)
     p.add_argument('--journal',help='Shared durable request database for this campaign')
     p.add_argument('--allow-full-sequence',action='store_true',help='Expose experimental scorer for equivalence profiling only')
+    p.add_argument('--cuda-memory-fraction',type=float,
+                   help='Optional allocator limit for explicitly authorized shared-GPU runs')
     args=p.parse_args()
     if args.revision is None:
         if args.model_id != "Qwen/Qwen3-8B":p.error("A different model requires an explicit --revision")

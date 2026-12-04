@@ -139,7 +139,7 @@ def test_seed_plan_blocks_exposed_holdout_and_marks_development_reuse():
 
 def test_seed_plan_applies_noncontiguous_lists_and_variants_do_not_pick_new_holdouts():
     from research.config import variant_config,apply_seed_plan,split_seeds
-    c=variant_config('B2-ASV');base=variant_config('B2')
+    c=variant_config('B1-selector-contract');base=variant_config('B1')
     assert c['eval_seed']==base['eval_seed'] and c['seed_use']=='legacy_reproduction'
     plan={'purpose':'final_evaluation','train':[900001,900003],'validation':[],
         'final_test':[902001,902004],'transfer':[903000]}
@@ -533,8 +533,8 @@ def test_selector_contract_is_one_factor_and_upstream_maturity_filter_is_preserv
         assert 'CAGE4 defender selector contract' in calls[-1] and 'Return one JSON object' not in calls[-1]
         assert controller.last_event['selection_audit']['gain_filter_veto']==(maturity==3)
     assert variant_config('B1-selector-contract')['arm']=='E1'
-    assert variant_config('B3-selector-contract')['arm']=='E2'
-    assert variant_config('B2')['selector'].get('contract','upstream')=='upstream'
+    with pytest.raises(ValueError,match='retired'):variant_config('B3-selector-contract')
+    assert variant_config('B1')['selector'].get('contract','upstream')=='upstream'
 
 
 def test_static_selector_pilot_reserves_both_complete_episodes_before_launch(tmp_path,monkeypatch):
@@ -589,8 +589,9 @@ def test_urgent_cue_reselects_once_after_busy_without_forcing_a_primitive(offlin
     from research.skills import SkillController
     c=variant_config('B1-urgent-preemption');p=SecuritySkillPool(24,'response_v1');calls=[]
     p.restore(json.loads((ROOT/c['pool']).read_text())['pool'])
-    assert c['selector']['urgent_preemption'] and variant_config('B3-urgent-preemption')['selector']==c['selector']
-    assert not variant_config('B2')['selector'].get('urgent_preemption')
+    assert c['selector']['urgent_preemption']
+    with pytest.raises(ValueError,match='retired'):variant_config('B3-urgent-preemption')
+    assert not variant_config('B1')['selector'].get('urgent_preemption')
     def model(prompt,**kwargs):
         calls.append(kwargs.get('purpose','selector'))
         return '<status>CONTINUE</status>' if 'purpose' in kwargs else '<choice>RiskBasedInvestigation</choice>'

@@ -16,7 +16,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pilot',type=Path,default=ROOT/'research_outputs/pilot')
     args=parser.parse_args();pilot=args.pilot.resolve();records=[];episode_runs=0
-    for label in ['B2','B3','B4']:
+    for label in ['B4']:
         groups=defaultdict(list);sources=[]
         cfg=json.loads((pilot/f'{label}-config.json').read_text())
         initial=json.loads(Path(cfg['pool']).read_text())

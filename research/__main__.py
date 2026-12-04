@@ -4,7 +4,7 @@ import json
 import sys
 from acd.config import COMMUNICATION_ENCODERS
 from . import ROOT
-from .config import load, validate, execution_config, ARMS, REDS, VERIFICATION_VARIANTS, CONTROLLER_VARIANTS, variant_config
+from .config import load, validate, execution_config, ARMS, REDS, ACTIVE_COMPARISONS, VERIFICATION_VARIANTS, CONTROLLER_VARIANTS, variant_config
 
 
 def resource_args(config,args):
@@ -44,8 +44,8 @@ def main():
         s.add_argument("--resume", action="store_true")
         s.add_argument("--limit", type=int, help="Maximum new episodes in this invocation; plan and resume remain intact")
         if command == "compare":
-            s.add_argument("--arms", choices=ARMS, nargs="+", default=list(ARMS))
-            s.add_argument('--variants',choices=['B0','B1','B2','B3-no-support','B3','B4',*VERIFICATION_VARIANTS,*CONTROLLER_VARIANTS],nargs='+',
+            s.add_argument("--arms", choices=ARMS, nargs="+")
+            s.add_argument('--variants',choices=[*ACTIVE_COMPARISONS,*VERIFICATION_VARIANTS,*CONTROLLER_VARIANTS],nargs='+',
                 help='Use the registered public configs and distinct ablation IDs, rather than changing internal E arms')
             s.add_argument("--reds", choices=REDS, nargs="+", default=list(REDS))
             s.add_argument("--train", action="store_true")
@@ -69,10 +69,11 @@ def main():
         if args.command == "compare":
             from scripts.report_experiment import report_experiment
 
-            if args.variants:
+            variants = args.variants or (list(ACTIVE_COMPARISONS) if args.arms is None else None)
+            if variants:
                 base=Path(args.output).resolve() if args.output else ROOT/'research_outputs/variant-comparison'
                 for red in args.reds:
-                    for variant in args.variants:
+                    for variant in variants:
                         case=variant_config(variant)
                         for key in ('composition','episodes','train_episodes','iterations','steps','pool','communication_encoder'):
                             if getattr(args,key,None) is not None:case[key]=getattr(args,key)

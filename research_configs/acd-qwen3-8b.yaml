@@ -4,7 +4,7 @@
 arm: E0
 comparison_id: ACD-Qwen3-8B
 experiment_version: acd-qwen3-8b-paper-prompt-v1
-composition: hybrid
+composition: all_llm
 red: finite
 steps: 500
 episodes: 2

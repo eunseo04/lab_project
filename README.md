@@ -6,18 +6,17 @@
 
 [파일별 기능·데이터 구조](docs/code_and_data_guide.md), [전체 파일 목록 CSV](docs/code_and_data_inventory.csv), [논문·원본 출처](references/README.md)를 제공한다.
 
+2026-12-04 현재 실행 가능한 비교군은 **B0·B1·B4**다. B2·B3 및 B3-no-support/파생 변형은 실행 설정과 CLI에서 제거했다. `acd-qwen3-8b.yaml`의 기본 구성은 **LLM 5개**, B0의 기본 구성은 **KEEP 4개 + LLM 1개**다. [현재 설정·제거 범위·새 B0 실행 상태](docs/active_experiments_20261204.md)를 참고한다. 아래 과거 B2/B3 실측·분석 기록은 읽기 전용 이력이다.
+
 ## 비교 실험군
 
 | 군 | 구성 | 내부 arm |
 |---|---|---|
 | B0 | Qwen ACD + 공통 관찰/사건 이력 | E0 |
 | B1 | B0 + 고정 초기 Security Skill | E1 |
-| B2 | Skill-Pro 논문식 SG·batch·RTG·PPO Gate | E2 |
-| B3-no-support | B2 + evidence/diagnosis 검증, 최소 episode 제한 없음 | E2 |
-| B3 | B2 + fact-ID/intervention 검증·최소 독립 episode 2개·원본 PPO 채택 | E2 |
-| B4 | B3 + 실제 대응 CAGE4 Rollout 검증·rollback | E2 |
+| B4 | Skill 학습·fact-ID 검증·PPO Gate + 실제 대응 CAGE4 Rollout 검증·rollback | E2 |
 
-B3/B4도 B2와 같은 actor/selector를 사용한다. B4를 내부 E3와 혼용하지 않는다. `artifacts/initial_pool.json`은 B1–B4가 공유하는 정적 초기 절차이며 학습 결과가 아니다.
+B4의 actor/selector와 공통 SG·PPO·검증 코드는 유지한다. B4를 내부 E3와 혼용하지 않는다. `artifacts/initial_pool.json`은 B1·B4가 공유하는 정적 초기 절차이며 학습 결과가 아니다.
 
 ## 설치와 실행
 
@@ -48,8 +47,8 @@ CUDA_VISIBLE_DEVICES=0 ./scripts/start_qwen.sh --port 8418
   --pool "$PWD/research_outputs/new/B4/train/pool-iteration-0003.json" \
   --output "$PWD/research_outputs/new/B4/eval"
 
-# 별도 ablation ID로 같은 설정의 군 비교
-./research.sh compare --variants B2 B3-no-support B3 --reds finite --train \
+# 현재 비교군을 각각의 설정으로 비교
+./research.sh compare --variants B0 B1 B4 --reds finite --train \
   --output "$PWD/research_outputs/ablation-new"
 
 # B0–B4 label을 구분하고 train/test/미학습 대조군을 분리한 비교
@@ -67,15 +66,15 @@ B2–B4의 학습 후 성능은 완료한 훈련 Pool로 평가한다. 초기 Po
 
 ```bash
 # SEED_PLAN은 아래 스키마의 명시적 JSON, PRIOR_COMPLETION은 기존 사용 ledger다.
-# GPU 없이 B0–B3 1-update 계획 저장. GPU cap은 승인 장부의 잔여 안에서 지정한다.
+# GPU 없이 B0/B1/B4 1-update 계획 저장. GPU cap은 승인 장부의 잔여 안에서 지정한다.
 .venv/bin/python scripts/run_campaign.py --output "$PWD/research_outputs/pilot-new" \
   --seed-plan "$SEED_PLAN" --usage-ledger "$PRIOR_COMPLETION" \
   --gpu-hours "$CAMPAIGN_GPU_HOURS" --wall-hours "$CAMPAIGN_WALL_HOURS" \
-  --max-gpus 1 --arms B2 B3 --require-all-arms --iterations 1 --test-episodes 2 --plan-only
+  --max-gpus 1 --arms B4 --require-all-arms --iterations 1 --test-episodes 2 --plan-only
 # 같은 계획 실행/재개. 여유 GPU가 없으면 다른 사용자 작업을 건드리지 않고 기록 후 종료
 .venv/bin/python scripts/run_campaign.py --output "$PWD/research_outputs/pilot-new" \
   --gpu-hours "$CAMPAIGN_GPU_HOURS" --wall-hours "$CAMPAIGN_WALL_HOURS" --resume
-# 확장하려면 별도 계획을 사전등록: --arms B2 B3-no-support B3 B4
+# B4 검증 변형은 별도 계획으로 사전등록: --arms B4-ASV B4-SSV B4-ASV-SSV
 # 기존 캠페인의 소유 PID만 확인해 정리: 위 실행기에 --cleanup-only --resume
 ./research.sh report research_outputs/pilot-new --reasoning
 ```
@@ -84,7 +83,9 @@ seed plan은 `purpose`(`final_evaluation`/`development`/`reproduction`), `train`
 
 훈련 episode 수는 명시적 `train` 목록 길이다. `--train-episodes`를 주면 그 길이와 일치해야 한다. 작은 계획은 2 episode/1 iteration, full 6/3은 train 시드 6개와 `--iterations 3`으로 구분한다. 모든 계획은 호출 전에 저장한다. B4 예산은 iteration별 최대 검증 후보 수 × 20쌍/40episode와 평가를 포함한다.
 
-### B2 회차별 동결 평가
+### 과거 B2 회차별 동결 평가 (실행 지원 종료)
+
+이 절의 B2 전용 continuation/회차 평가 CLI는 제거됐다. 기존 기록의 해석을 위해 아래 설명을 남긴다.
 
 `--continue-from`은 검증된 B2 완료 체크포인트에서 새 훈련 구간을 시작한다. `--iterations`와 seed plan의 `train`에는 이번 구간의 횟수와 새 시드만 지정한다. `--checkpoint-iterations`에는 평가할 누적 회차를 지정한다. B0와 B1은 각 평가 시드에서 한 번씩 실행하고 B2의 모든 등록 회차와 짝짓는다.
 

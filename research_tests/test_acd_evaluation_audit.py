@@ -62,7 +62,7 @@ def test_audit_rejects_tampered_trace_and_fivefold_reward(tmp_path):
 
 def test_busy_gpu_defers_without_starting_any_model_or_worker(tmp_path, monkeypatch):
     busy = [{"gpu": 0, "compute_pids": [123], "free_mib": 24000}]
-    monkeypatch.setattr(matrix_runner, "gpu_snapshot", lambda: ([], busy))
+    monkeypatch.setattr(matrix_runner, "gpu_snapshot", lambda **kw: ([], busy))
     monkeypatch.setattr(matrix_runner.subprocess, "Popen", lambda *a, **k:
                         pytest.fail("An occupied GPU must never start a process"))
     monkeypatch.setattr(matrix_runner, "verify_release", lambda entries:
@@ -72,6 +72,74 @@ def test_busy_gpu_defers_without_starting_any_model_or_worker(tmp_path, monkeypa
     completion = json.loads((tmp_path / "completion.json").read_text())
     assert completion["completed_episodes_in_matrix"] == completion["gpu_seconds_this_invocation"] == 0
     assert len(list((tmp_path / "configs").glob("*.json"))) == 10
+
+
+def test_shared_gpu_with_insufficient_memory_records_fresh_b0_plan(tmp_path, monkeypatch):
+    monkeypatch.setattr(matrix_runner, 'gpu_snapshot', lambda **kw:
+        ([], [{'gpu':0,'compute_pids':[123],'free_mib':2043}]))
+    monkeypatch.setattr(matrix_runner.subprocess, 'Popen', lambda *a, **k:
+        pytest.fail('Insufficient VRAM must not start a model'))
+    monkeypatch.setattr(matrix_runner, 'verify_release', lambda entries:
+        {'all_owned_resources_released':entries == []})
+    result=matrix_runner.run_matrix(tmp_path, experiment='B0', execute=True, allow_shared_gpu=True)
+    assert result['status']=='deferred_insufficient_gpu_memory'
+    protocol=json.loads((tmp_path/'protocol.json').read_text())
+    assert protocol['planned_episodes']==6
+    assert {j['config']['red'] for j in protocol['jobs']}=={'stealthy','impact','degrade'}
+    assert all(j['config']['composition']=='hybrid' and j['config']['eval_seeds']==[2026120410,2026120411]
+               for j in protocol['jobs'])
+
+
+def test_shared_gpu_requires_enough_memory_even_when_sharing_is_authorized(monkeypatch):
+    from types import SimpleNamespace
+    from scripts.run_campaign import available_gpus
+    def query(command, **kwargs):
+        data='0, GPU-A, 22000\n1, GPU-B, 2048\n' if '--query-gpu=index,uuid,memory.free' in command else 'GPU-A, 123\nGPU-B, 456\n'
+        return SimpleNamespace(stdout=data)
+    monkeypatch.setattr(matrix_runner.subprocess, 'run', query)
+    assert available_gpus()[0]==[]
+    shared,_=available_gpus(allow_shared=True)
+    assert [r['gpu'] for r in shared]==[0]
+
+
+@pytest.mark.parametrize('label',['B2','B3','B3-no-support','B2-ASV','B3-selector-contract','B3-urgent-preemption'])
+def test_retired_comparisons_cannot_be_registered_or_executed(label):
+    from research.config import variant_config, execution_config
+    with pytest.raises(ValueError,match='retired'):variant_config(label)
+    with pytest.raises(ValueError,match='retired'):execution_config({'comparison_id':label}, 'eval')
+
+
+def test_active_configs_keep_all_llm_and_hybrid_roles_explicit():
+    from research.config import variant_config, execution_config
+    from research.experiment import policy_roles
+    root=Path(__file__).resolve().parents[1]
+    acd_config=load(root/'research_configs/acd-qwen3-8b.yaml')
+    assert set(policy_roles(acd_config['composition']).values())=={'llm'}
+    for label in ('B0','B1','B4'):
+        config=execution_config(variant_config(label),'eval')
+        assert list(policy_roles(config['composition']).values()).count('rl')==4
+    assert variant_config('B4')['evolution']['rollout_verification']
+
+
+def test_b4_campaign_does_not_implicitly_train_retired_b2(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from scripts import run_campaign as campaign
+    plan={'purpose':'reproduction','train':[2026120420,2026120421],
+          'validation':list(range(2026120500,2026120520)),
+          'final_test':[2026120430,2026120431],'transfer':[],
+          'reserved_unseen_seeds':[]}
+    monkeypatch.setattr(campaign,'campaign_seed_plan',lambda args:(plan,{'events':[],'exposed_seeds':[]}))
+    monkeypatch.setattr(campaign,'campaign_budget',lambda args:(0,{}))
+    monkeypatch.setattr(campaign,'core_cost_reservation',lambda seeds:
+                        {'episode_upper_seconds':100.,'gpu_seconds_estimate':600.})
+    args=SimpleNamespace(arms=['B4'],iterations=1,gpu_hours=8.,wall_hours=8.,
+                         max_gpus=1,minimum_free_mib=21000,generalization=False,
+                         checkpoint_iterations=None,continue_from=None)
+    protocol=campaign.make_protocol(args,tmp_path)
+    assert protocol['primary_training_arm']=='B4'
+    assert set(protocol['configs'])=={'B0','B1','B4'}
+    assert protocol['core_evaluation_labels']==['B0','B1','B4']
+    assert protocol['requested_training_arms']==['B4']
 
 
 @pytest.mark.parametrize("red", ["finite", "aggressive", "stealthy", "impact", "degrade"])

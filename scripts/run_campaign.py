@@ -25,7 +25,7 @@ from research.progress import (Journal,atomic_json,BudgetExceeded,IncompleteOpti
     implementation_identity,LEGACY_GPU_AUTHORIZATION,validate_budget_limits,optimizer_batch_identity,file_sha256 as sha)
 from research.config import (load,validate,variant_config,apply_seed_plan,validate_seed_plan,
     seed_exposure_history,split_seeds,VERIFICATION_VARIANTS,CONTROLLER_VARIANTS,COMPLETED_OPTIMIZER_STATUSES,REDS,
-    execution_config,policy_interface,check_pool_interface,read_policy_manifest,read_training_manifest,
+    execution_config,policy_interface,check_pool_interface,read_policy_manifest,read_training_manifest,require_active_comparison,
     checkpoint_method_digest,core_evaluation_labels,training_boundary,verify_completed_update,digest as config_digest)
 from scripts.audit_training_cost import campaign_reservation, STARTUP_SHUTDOWN_SECONDS
 
@@ -41,7 +41,7 @@ def source_identity():
     return {**implementation_identity(ROOT),**{str(p.relative_to(ROOT)):sha(p) for p in sorted(paths)}}
 
 
-def available_gpus(minimum_free_mib=21000):
+def available_gpus(minimum_free_mib=21000, *, allow_shared=False):
     command=['nvidia-smi','--query-gpu=index,uuid,memory.free','--format=csv,noheader,nounits']
     result=subprocess.run(command,text=True,capture_output=True,check=True)
     rows=[{'gpu':int(a.strip()),'uuid':b.strip(),'free_mib':int(c.strip())}
@@ -54,7 +54,8 @@ def available_gpus(minimum_free_mib=21000):
         if line.strip():
             uuid,pid=line.split(',');occupied.setdefault(uuid.strip(),[]).append(int(pid.strip()))
     for row in rows:row['compute_pids']=occupied.get(row['uuid'],[])
-    return [r for r in rows if r['free_mib']>=minimum_free_mib and not r['compute_pids']],rows
+    return [r for r in rows if r['free_mib']>=minimum_free_mib and
+            (allow_shared or not r['compute_pids'])],rows
 
 
 def process_identity(pid,wait_seconds=0):
@@ -425,7 +426,8 @@ def make_protocol(args,out):
             'historical_performance_reference':historical_reference(args)}
     if getattr(args,'fixed_update_from',None):return make_fixed_protocol(args,out)
     plan,history=campaign_seed_plan(args);prior,ledger=campaign_budget(args)
-    requested=list(dict.fromkeys(['B2',*args.arms]))
+    requested=list(dict.fromkeys(args.arms))
+    primary=requested[0]
     controller_baselines={arm:'B1'+arm[2:] for arm in requested if CONTROLLER_VARIANTS.get(arm)=='B3'}
     labels=['B0','B1',*requested,*controller_baselines.values()];configs={}
     for label in labels:
@@ -437,13 +439,14 @@ def make_protocol(args,out):
         configs[label]=apply_seed_plan(cfg,plan,history)
     protocol={'registered_unix':time.time(),'schema':'durable-campaign-v1','experiment_id':str(out),
         'source_sha256':source_identity(),'configs':configs,'requested_training_arms':requested,
+        'primary_training_arm':primary,
         'protocol_kind':'strict-input-preserving-pilot','seed_plan':plan,'seed_exposure_history':history,
         'historical_performance_reference':historical_reference(args),
         'training_seeds':plan['train'],'pilot_test_seeds':plan['final_test'],
         'reserved_full_test_seeds':plan['reserved_unseen_seeds'],
         'known_development_seeds':history['exposed_seeds'],
         'generalization_seeds':plan['transfer'],'generalization_requested':args.generalization,
-        'core_evaluation_labels':['B0','B1','B2'],'optional_training_arms':[a for a in requested if a!='B2'],
+        'core_evaluation_labels':['B0','B1',primary],'optional_training_arms':[a for a in requested if a!=primary],
         'controller_baselines':controller_baselines,
         'core_evaluation_reservation':core_cost_reservation(plan['final_test']),
         'all_arms_required':getattr(args,'require_all_arms',False),
@@ -763,20 +766,21 @@ def run_training_study(protocol,out,journal,servers,worker,remaining_seconds,swi
     """Refresh the complete outstanding reservation before every pending update."""
     from scripts.audit_training_cost import audit,profile_optimizer,optimizer_forecast,SHUTDOWN_SECONDS
     core=core_evaluation_labels(protocol);extensions={};trained_labels=[]
+    primary=protocol.get('primary_training_arm',protocol['requested_training_arms'][0])
     progress=read_cost_progress(journal)
     for key in ('updates','collected','profiles','evaluation_receipts'):
         progress.setdefault(key,{})
     progress['evaluated_blocks']=list(progress['evaluation_receipts'])
     all_required=protocol.get('all_arms_required',False)
     def evaluation_block(label):
-        if label=='B2':return core
+        if label==primary:return core
         static=protocol.get('controller_baselines',{}).get(label)
         return [static,label] if static else [label]
     def save_progress():
         journal.checkpoint('campaign_cost_progress',progress)
     def reserve(label,phase):
         scope=protocol
-        if not all_required and label!='B2':
+        if not all_required and label!=primary:
             scope={**protocol,'all_arms_required':True,'requested_training_arms':[label],
                    'core_evaluation_labels':evaluation_block(label),'generalization_requested':False}
             state={**progress,'evaluated_blocks':['core'] if label in progress['evaluated_blocks'] else []}
@@ -845,7 +849,7 @@ def run_training_study(protocol,out,journal,servers,worker,remaining_seconds,swi
             raise IncompleteOptimization('No completed registered training plan: '+label)
         progress['collected'][label]=trained['episodes_completed']
         save_progress()
-        if label=='B2' and protocol.get('checkpoint_evaluations'):
+        if label==primary and protocol.get('checkpoint_evaluations'):
             return
         frozen=out/'frozen'/f'{label}.json'
         if frozen.exists() and sha(frozen)!=sha(checkpoint):raise ValueError('Frozen policy changed')
@@ -854,7 +858,7 @@ def run_training_study(protocol,out,journal,servers,worker,remaining_seconds,swi
         if block in progress['evaluated_blocks']:
             return
         if block!='transfer' or all_required:
-            reserve('B2' if block in ('core','transfer') else block,'before_frozen_evaluation')
+            reserve(primary if block in ('core','transfer') else block,'before_frozen_evaluation')
         estimate=max((protocol['core_evaluation_reservation']['episode_upper_seconds'] or 0),
                      (progress.get('episode_upper_seconds') or 0))
         required=len(labels)*len(seeds)*len(reds)
@@ -903,14 +907,14 @@ def run_training_study(protocol,out,journal,servers,worker,remaining_seconds,swi
         progress['evaluation_receipts'][block]=records
         progress['evaluated_blocks']=list(progress['evaluation_receipts'])
         save_progress()
-    train('B2')
+    train(primary)
     checkpoints=bind_checkpoints(protocol,out,journal) if protocol.get('checkpoint_evaluations') else None
     switch_phase('core_frozen_test')
     evaluate('core',core,protocol['pilot_test_seeds'],checkpoints=checkpoints)
     write(out/'core_comparison.json',{'status':'completed','labels':core,'seeds':protocol['pilot_test_seeds'],
         'actual_episodes':len(core)*len(protocol['pilot_test_seeds']),'optional_arms_not_selected_by_reward':True})
     for label in protocol['requested_training_arms']:
-        if label=='B2':continue
+        if label==primary:continue
         try:
             train(label);switch_phase('extension_frozen_test_'+label)
             evaluate(label,evaluation_block(label),protocol['pilot_test_seeds'])
@@ -937,13 +941,12 @@ def main():
     parser.add_argument('--max-gpus',type=int,choices=range(1,5),default=1)
     parser.add_argument('--minimum-free-mib',type=int,default=21000)
     parser.add_argument('--profile-full-sequence',action='store_true',help='Opt in to the memory-intensive experimental scorer probe; reference scoring is unchanged')
-    parser.add_argument('--fixed-update-from',type=Path,help='Verify an exact committed historical B2 update; no new training claim')
-    parser.add_argument('--continue-from',type=Path,help='Start a new B2 training segment from a committed campaign checkpoint')
-    parser.add_argument('--checkpoint-iterations',nargs='+',type=int,help='Cumulative B2 updates to evaluate on the shared registered holdout')
+    # Old records can be read/cleaned, but retired B2/B3 studies cannot be launched.
+    parser.set_defaults(fixed_update_from=None, continue_from=None, checkpoint_iterations=None,
+                        diagnosis_probes_only=False)
     parser.add_argument('--seed-plan',type=Path,help='Explicit train/validation/final_test/transfer seed lists and purpose')
     parser.add_argument('--reference-report',type=Path,help='Immutable historical metrics JSON for separate context, not new evidence')
     parser.add_argument('--usage-ledger',type=Path,nargs='+',help='Prior cumulative completion ledgers; sessions are deduplicated')
-    parser.add_argument('--diagnosis-probes-only',action='store_true',help='Historical training SG probes only; no training or final evaluation')
     parser.add_argument('--frozen-policy-pilot',action='store_true',help='One preregistered frozen-policy pair')
     parser.add_argument('--pilot-controller',choices=['B0',*[name for name,base in CONTROLLER_VARIANTS.items() if base=='B1']],
                         default='B1-selector-contract',help='Comparison with static B1 for --frozen-policy-pilot')
@@ -953,8 +956,7 @@ def main():
     parser.add_argument('--require-all-arms',action='store_true',help='Reserve all registered training/evaluation arms up front')
     parser.add_argument('--prior-gpu-hours',type=float,default=None,help='Recorded GPU carry-in floor for the same authorization')
     parser.add_argument('--test-episodes',type=int,default=None,choices=range(1,101))
-    parser.add_argument('--arms',nargs='+',choices=['B2','B3-no-support','B3','B4',*VERIFICATION_VARIANTS,
-        *[name for name,base in CONTROLLER_VARIANTS.items() if base=='B3']],default=['B2'])
+    parser.add_argument('--arms',nargs='+',choices=['B4',*VERIFICATION_VARIANTS],default=['B4'])
     parser.add_argument('--generalization',action='store_true')
     parser.add_argument('--resume',action='store_true')
     parser.add_argument('--plan-only',action='store_true')
@@ -992,6 +994,9 @@ def main():
         protocol['comparison_protocol_digest']=common_digest
         for cfg in protocol['configs'].values():cfg['protocol_digest']=common_digest
         write(protocol_path,protocol)
+    if not args.cleanup_only:
+        for cfg in protocol['configs'].values():
+            require_active_comparison(cfg)
     journal=Journal(out/'journal.sqlite3')
     registry=json.loads((out/'servers.json').read_text()) if (out/'servers.json').exists() else []
     known={e['pid'] for e in registry}

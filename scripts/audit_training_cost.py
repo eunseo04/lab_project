@@ -42,7 +42,8 @@ def campaign_reservation(protocol, replicas, *, progress=None, usage=None, start
     progress=progress or {}
     core=protocol['core_evaluation_labels']
     required=protocol.get('all_arms_required',False)
-    labels=protocol['requested_training_arms'] if required else ['B2']
+    labels=protocol['requested_training_arms'] if required else [
+        protocol.get('primary_training_arm',protocol['requested_training_arms'][0])]
     episode=(protocol['core_evaluation_reservation']['episode_upper_seconds'])
     observed=progress.get('episode_upper_seconds')
     if observed is not None:
@@ -707,7 +708,7 @@ def preflight(protocol,measurement,usage,gpu_count,label,include_collection=Fals
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pilot',type=Path,required=True)
-    parser.add_argument('--profile-arm',choices=['B2','B3-no-support','B3','B4'])
+    parser.add_argument('--profile-arm',choices=['B4'])
     parser.add_argument('--port',type=int,default=8418)
     args=parser.parse_args()
     if args.profile_arm:

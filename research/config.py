@@ -7,16 +7,26 @@ from acd.config import LEGACY_ENCODER, validate_communication_encoder
 from . import ROOT
 
 ARMS = ("E0", "E1", "E2", "E3")
+ACTIVE_COMPARISONS = ('B0', 'B1', 'B4')
 REDS = ("finite", "aggressive", "stealthy", "impact", "degrade")
 VERIFICATION_VARIANTS = {name:{'base':'B4' if name.startswith('B4-') else 'B2',
     'action_support_verification':'ASV' in name,'selection_shift_verification':'SSV' in name,
     'rollout_verification':'-RV' in name or name.startswith('B4-')}
-    for name in ('B2-ASV','B2-SSV','B2-ASV-SSV','B2-ASV-SSV-RV',
-                 'B2-ASV-SSV-RV-screen','B4-ASV','B4-SSV','B4-ASV-SSV')}
+    for name in ('B4-ASV','B4-SSV','B4-ASV-SSV')}
 COMPLETED_OPTIMIZER_STATUSES=frozenset(('completed_changed','completed_unchanged','completed_no_eligible_skill'))
-CONTROLLER_VARIANTS={'B1-selector-contract':'B1','B3-selector-contract':'B3',
-                     'B1-urgent-preemption':'B1','B3-urgent-preemption':'B3'}
+CONTROLLER_VARIANTS={'B1-selector-contract':'B1','B1-urgent-preemption':'B1'}
 ZONE_PAIR_CONTRACT = 'explicit_zone_pair_v1'
+
+
+def retired_comparison(name):
+    return isinstance(name, str) and (name in ('B2', 'B3') or
+        name.startswith(('B2-', 'B3-', 'B2@', 'B3@')))
+
+
+def require_active_comparison(config):
+    for key in ('comparison_id', 'base_comparison_id'):
+        if retired_comparison(config.get(key)):
+            raise ValueError('B2/B3 experiments are retired; historical records remain readable')
 
 
 def comparison_metadata(config):
@@ -124,6 +134,10 @@ def apply_seed_plan(config,plan,history=None):
 
 def variant_config(name,seed_plan=None):
     """Named overrides of existing configs; no copied YAML or silent B2/B3/B4 redefinition."""
+    if retired_comparison(name):
+        raise ValueError('B2/B3 experiments are retired; use B0, B1 or B4')
+    if name not in (*ACTIVE_COMPARISONS, *VERIFICATION_VARIANTS, *CONTROLLER_VARIANTS):
+        raise ValueError('Unknown active comparison: ' + str(name))
     if name in CONTROLLER_VARIANTS:
         base=CONTROLLER_VARIANTS[name];c=load(ROOT/f'research_configs/rollout-{base}.yaml')
         if name.endswith('-urgent-preemption'):
@@ -166,6 +180,7 @@ def execution_config(config, stage):
     """Bind the runtime stage while retaining the registered training method."""
     if stage not in ('train','eval'):
         raise ValueError('Stage must be train or eval')
+    require_active_comparison(config)
     if config.get('execution_stage', stage) != stage:
         raise ValueError('Execution stage does not match the registered configuration')
     return validate({**config, 'execution_stage':stage})

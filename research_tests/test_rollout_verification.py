@@ -342,11 +342,11 @@ def test_asv_is_separate_from_original_gate_and_defers_without_forbidding_action
     assert not item['post_gate_verification']['action_banned'] and pool.snapshot()==before
 
 
-def test_new_verification_requires_a_named_version_and_original_B2_remains_disabled():
+def test_new_verification_requires_a_named_version_and_retired_variants_cannot_launch():
     from research.config import variant_config
-    assert not variant_config('B2')['evolution'].get('action_support_verification',False)
-    assert variant_config('B2-ASV')['comparison_id']=='B2-ASV'
-    for comparison in ('B2',None):
+    with pytest.raises(ValueError,match='retired'):variant_config('B2')
+    assert variant_config('B4-ASV')['comparison_id']=='B4-ASV'
+    for comparison in ('B4',None):
         with pytest.raises(ValueError,match='distinct ablation'):
             validate({'comparison_id':comparison,'experiment_version':'fixture','evolution':{'action_support_verification':True}})
 
@@ -421,7 +421,7 @@ def test_factual_ppo_change_can_commit_reload_and_reach_the_next_actor(offline,m
     assert result['accepted'] and not result['efficacy_verified'] and result['admission_mode']=='factual_ppo'
     path=tmp_path/'frozen.json';path.write_text(json.dumps(pool.snapshot()))
     restored=SecuritySkillPool(24);restored.restore(json.loads(path.read_text()))
-    cfg=variant_config('B3');cfg['selector']['epsilon']=0
+    cfg=variant_config('B4');cfg['selector']['epsilon']=0
     seen=[]
     def generated(messages,**kw):
         seen.extend(messages);return {'text':'{"action":"Sleep","reason":"CPU fixture"}','token_ids':[1]}
@@ -474,7 +474,10 @@ def test_new_fact_schema_runs_original_sg_candidate_gate_and_commit_path(offline
             row.update(seed=seed,episode_id=0,agent='blue_agent_4',requested_action='Sleep',action_status='UNKNOWN',
                 observation_before={},observation_after={'h1':{'Processes':[{'PID':77}]}})
         exps.append(exp)
-    config=variant_config('B3')['evolution'];ev=Evolution(model,config)
+    config=variant_config('B4')['evolution']
+    # Exercise B4's shared factual/PPO component before its separate rollout gate.
+    config.update(rollout_verification=False,admission_mode='factual_ppo')
+    ev=Evolution(model,config)
     result=ev.update(pool,exps,{'test':0},1)
     assert result['evolution'][0]['accepted']
     assert model.sg==2 and model.candidates==config['best_of_n'] and model.score_samples>0

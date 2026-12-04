@@ -87,7 +87,7 @@ def test_partial_rollout_resume_reuses_completed_seeds_and_waits_for_all(offline
 
 
 def test_original_communication_cannot_warm_start_or_evaluate_a_legacy_learned_pool(offline,tmp_path):
-    config=variant_config('B3');config.update(steps=6,episodes=1,iterations=1,train_episodes=2,composition='all_llm')
+    config=variant_config('B4');config.update(steps=6,episodes=1,iterations=1,train_episodes=2,composition='all_llm')
     initial=json.loads(__import__('pathlib').Path(config['pool']).read_text())
     initial.update(initialization_only=False,episodes_completed=2,training_seeds=[1,2],model_identity=offline.identity)
     legacy=tmp_path/'legacy.json';legacy.write_text(json.dumps(initial));config['pool']=str(legacy)
@@ -97,7 +97,7 @@ def test_original_communication_cannot_warm_start_or_evaluate_a_legacy_learned_p
 
 
 def test_legacy_pool_checks_original_manifest_before_warm_start_or_evaluation(offline,tmp_path,monkeypatch):
-    config=variant_config('B2')
+    config=variant_config('B4')
     config.update(communication_encoder='legacy_local_v1',action_contract='explicit',
                   steps=6,episodes=1,iterations=1,train_episodes=2,composition='all_llm')
     source=tmp_path/'source'
@@ -164,7 +164,7 @@ def test_legacy_pool_checks_original_manifest_before_warm_start_or_evaluation(of
 
 
 def test_resume_checks_explicit_checkpoint_against_its_run_manifest(offline,tmp_path,monkeypatch):
-    config=variant_config('B2')
+    config=variant_config('B4')
     config.update(steps=6,iterations=1,train_episodes=2,composition='all_llm')
     run(config,'train',output=tmp_path,client=offline,limit=0)
     manifest=json.loads((tmp_path/'manifest.json').read_text())

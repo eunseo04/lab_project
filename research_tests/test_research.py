@@ -504,8 +504,8 @@ def test_public_variant_comparison_uses_distinct_configs_and_directories(offline
         return {'status':'completed'}
     monkeypatch.setattr('research.experiment.run',record)
     monkeypatch.setattr('scripts.report_experiment.report_experiment',lambda *a,**kw:None)
-    monkeypatch.setattr(sys,'argv',['research','compare','--variants','B3-no-support','B3','--reds','finite','--train','--output',str(tmp_path)])
+    monkeypatch.setattr(sys,'argv',['research','compare','--variants','B0','B1','B4','--reds','finite','--train','--output',str(tmp_path)])
     main()
     assert [(label,minimum,stage) for label,minimum,stage,path in seen]==[
-        ('B3-no-support',0,'train'),('B3-no-support',0,'eval'),('B3',2,'train'),('B3',2,'eval')]
+        ('B0',0,'eval'),('B1',0,'eval'),('B4',2,'train'),('B4',2,'eval')]
     assert len({path for label,minimum,stage,path in seen})==4

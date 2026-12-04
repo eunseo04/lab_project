@@ -13,7 +13,7 @@ from research.config import validate
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--experiment-id',required=True)
-    parser.add_argument('--arm',choices=['B2','B3','B4'],default='B3')
+    parser.add_argument('--arm',choices=['B4'],default='B4')
     parser.add_argument('--train-seed',type=int,required=True)
     parser.add_argument('--train-episodes',type=int,default=12)
     parser.add_argument('--iterations',type=int,default=3)

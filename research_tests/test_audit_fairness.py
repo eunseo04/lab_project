@@ -15,7 +15,13 @@ def normalized_ast(node):
 
 
 def configs():
-    return {label:yaml.safe_load((ROOT/f'research_configs/rollout-{label}.yaml').read_text()) for label in ['B0','B1','B2','B3','B4']}
+    active={label:yaml.safe_load((ROOT/f'research_configs/rollout-{label}.yaml').read_text()) for label in ['B0','B1','B4']}
+    # Historical comparisons remain auditable after their launch paths are removed.
+    for label in ('B2','B3'):
+        record=json.loads((ROOT/f'artifacts/retired_comparisons/{label}.json').read_text())
+        assert record['historical_only']
+        active[label]=record['config']
+    return active
 
 
 def test_public_labels_isolate_semantic_and_rollout_verification():
@@ -75,7 +81,7 @@ def test_instrumented_server_preserves_reference_probability_expressions():
 
 
 def test_ablation_and_new_heldout_seeds_are_explicit():
-    c=configs();ablation=yaml.safe_load((ROOT/'research_configs/rollout-B3-no-support.yaml').read_text())
+    c=configs();ablation=json.loads((ROOT/'artifacts/retired_comparisons/B3-no-support.json').read_text())['config']
     assert ablation['comparison_id']=='B3-no-support'
     assert ablation['experiment_version']==c['B3']['experiment_version']
     assert ablation['evolution']['minimum_independent_episodes']==0

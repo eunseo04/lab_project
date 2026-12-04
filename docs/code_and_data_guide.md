@@ -5,7 +5,7 @@
 ## 실행 흐름
 
 ```text
-scripts/run_research.sh B0|B1|B2|B3|B4|B3-no-support train|evaluate
+scripts/run_research.sh B0|B1|B4 train|evaluate
   → scripts/prepare_checkout.py → .local-configs/rollout-B*.yaml
   → research.sh → research/__main__.py → experiment.run()
   → CAGE4 부분 관찰 → 사건 이력 → Skill 선택 → Qwen primitive 행동
@@ -198,7 +198,7 @@ B3/B4의 원문 diagnosis/free gradient는 후보 입력에서 격리한다. 검
 | [start_qwen.sh](../scripts/start_qwen.sh) | 고정된 로컬 Qwen 모델 서버 실행 |
 | [verify_research_assets.py](../scripts/verify_research_assets.py) | 고정 모델/encoder 파일 크기·SHA256의 offline 검사 |
 
-전체 관리 파일 101개 경로는 CSV에 있다. 모델·가상환경·생성 결과를 코드 파일 수에 합치지 않는다.
+전체 관리 파일 112개 경로는 CSV에 있다. 모델·가상환경·생성 결과를 코드 파일 수에 합치지 않는다.
 
 완료 상태와 Pool 변경 여부는 별도다. `completed_unchanged`도 동결 평가할 수 있고, 지원 부족의 정상 종료와 오류/예산 중단을 구분한다. Golden buffer의 동점 ID는 재시작 가능한 삽입 순서이며 paper_batch 판정에 사용하지 않는다. 데이터 payload의 원래 dict 순서와 actor prompt 문자열은 그대로 보관한다. 저장 압축은 입력 token 절감이 아니다.
 

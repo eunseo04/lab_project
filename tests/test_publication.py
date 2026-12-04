@@ -52,8 +52,8 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('Qwen/Qwen3-8B',copied)
             self.assertIn('minimum_win_rate: 0.6',copied)
             self.assertEqual(source.read_text(),original)
-            self.assertEqual(len(result),6)
-            self.assertEqual(yaml.safe_load((output/'rollout-B3-no-support.yaml').read_text())['comparison_id'],'B3-no-support')
+            self.assertEqual(len(result),3)
+            self.assertFalse((output/'rollout-B3-no-support.yaml').exists())
 
     def test_shared_initial_pool_preserves_the_fixed_skill_snapshot(self):
         pool=json.loads((ROOT/'artifacts/initial_pool.json').read_text())
@@ -62,7 +62,7 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(pool['episodes_completed'],0)
         self.assertEqual(hashlib.sha256(json.dumps(pool['pool'],sort_keys=True).encode()).hexdigest(),
                          reference['initial_pool_snapshot_sha256'])
-        for label in ['B1','B2','B3','B4']:
+        for label in ['B1','B4']:
             cfg=yaml.safe_load((ROOT/f'research_configs/rollout-{label}.yaml').read_text())
             self.assertEqual(cfg['pool'],'artifacts/initial_pool.json')
 
