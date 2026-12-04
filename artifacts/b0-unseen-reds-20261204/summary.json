@@ -1,0 +1,462 @@
+{
+  "source_commit": "6343630fef634de847f6578f821013f79a8acbf1",
+  "github_repository": "https://github.com/eunseo04/lab_project",
+  "github_main_verified": "6343630fef634de847f6578f821013f79a8acbf1",
+  "github_readme_sha256": "adda996147a3f1878bab2d66c903b837476aba6ec93d2cdf0fe01733590ff8ac",
+  "prior_audit_sha256": "d9cf4c8dc2ec26e245d54a38c974095fb59155acaad5b62abbbf08616bcc0234",
+  "experiment": "B0",
+  "composition": "hybrid",
+  "model": "Qwen/Qwen3-8B",
+  "dtype": "bfloat16",
+  "reds": [
+    "stealthy",
+    "impact",
+    "degrade"
+  ],
+  "new_seeds": [
+    2026120600,
+    2026120601
+  ],
+  "planned_episodes": 6,
+  "previous_b0_measured_seeds": [
+    201000,
+    201001,
+    211000,
+    211001,
+    215000,
+    1509568777,
+    1932869656
+  ],
+  "new_seed_overlap_with_previous_real_episodes": false,
+  "new_red_overlap_with_previous_b0": false,
+  "status": "completed",
+  "recorded_at_kst": "2026-12-04T15:57:37.676838+09:00",
+  "completed_new_episodes": 6,
+  "new_performance": [
+    {
+      "red": "stealthy",
+      "n": 2,
+      "seeds": [
+        2026120600,
+        2026120601
+      ],
+      "returns": [
+        -143.0,
+        -110.0
+      ],
+      "mean_joint_return": -126.5,
+      "sample_stdev": 23.33452377915607,
+      "mean_episode_seconds": 694.4122168067843,
+      "llm_policy_calls": 791,
+      "invalid_responses": 0
+    },
+    {
+      "red": "impact",
+      "n": 2,
+      "seeds": [
+        2026120600,
+        2026120601
+      ],
+      "returns": [
+        -1205.0,
+        -827.0
+      ],
+      "mean_joint_return": -1016.0,
+      "sample_stdev": 267.28636328851496,
+      "mean_episode_seconds": 685.7718485235237,
+      "llm_policy_calls": 765,
+      "invalid_responses": 0
+    },
+    {
+      "red": "degrade",
+      "n": 2,
+      "seeds": [
+        2026120600,
+        2026120601
+      ],
+      "returns": [
+        -436.0,
+        -369.0
+      ],
+      "mean_joint_return": -402.5,
+      "sample_stdev": 47.37615433949868,
+      "mean_episode_seconds": 689.231165798381,
+      "llm_policy_calls": 782,
+      "invalid_responses": 0
+    }
+  ],
+  "new_episodes": [
+    {
+      "red": "stealthy",
+      "seed": 2026120600,
+      "episode_id": 0,
+      "joint_return": -143.0,
+      "sample_status": "completed_real_qwen",
+      "execution_time_s": 701.47834847169,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "llm_policy_calls": 390,
+      "invalid_responses": 0,
+      "input_tokens": 1385783,
+      "output_tokens": 9221,
+      "reward_components": {
+        "action_cost": -65,
+        "RIA": -65,
+        "LWF": -13
+      },
+      "episode_path": "research_outputs/b0-unseen-reds-20261204-mx8luv6t/stealthy/runs/hybrid-stealthy/episode-0000.json",
+      "episode_sha256": "c7e7868df6ca0519c446ad6e6ee7444871ab3af667710b7cf4e7afd451fc1fe8",
+      "trace_sha256": "ad3a3ed6b38cb2776336f75a13f47e78ad2566c732aa1141c5aa37c8bc4b146f"
+    },
+    {
+      "red": "stealthy",
+      "seed": 2026120601,
+      "episode_id": 1,
+      "joint_return": -110.0,
+      "sample_status": "completed_real_qwen",
+      "execution_time_s": 687.3460851418786,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "llm_policy_calls": 401,
+      "invalid_responses": 0,
+      "input_tokens": 1328088,
+      "output_tokens": 9397,
+      "reward_components": {
+        "action_cost": -66,
+        "RIA": -36,
+        "LWF": -8
+      },
+      "episode_path": "research_outputs/b0-unseen-reds-20261204-mx8luv6t/stealthy/runs/hybrid-stealthy/episode-0001.json",
+      "episode_sha256": "01eb047ca34c0b45a927cdef1d65868f9a861bb21105c2959ee525a1d3017eec",
+      "trace_sha256": "cd402c6f5d3b2aea4e49b1737f5451c51c1b2abd690fe846792aed1a88d3df3a"
+    },
+    {
+      "red": "impact",
+      "seed": 2026120600,
+      "episode_id": 0,
+      "joint_return": -1205.0,
+      "sample_status": "completed_real_qwen",
+      "execution_time_s": 680.6691335230134,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "llm_policy_calls": 382,
+      "invalid_responses": 0,
+      "input_tokens": 1310622,
+      "output_tokens": 9020,
+      "reward_components": {
+        "action_cost": -75,
+        "RIA": -1130
+      },
+      "episode_path": "research_outputs/b0-unseen-reds-20261204-mx8luv6t/impact/runs/hybrid-impact/episode-0000.json",
+      "episode_sha256": "4190e39e1c9e60f82edf44d3a204769740e9a56e344def765a6a2dda7198a90d",
+      "trace_sha256": "2d16da2e76704f699e35803aeab3578be348d47078ce45febf73c524820fc934"
+    },
+    {
+      "red": "impact",
+      "seed": 2026120601,
+      "episode_id": 1,
+      "joint_return": -827.0,
+      "sample_status": "completed_real_qwen",
+      "execution_time_s": 690.8745635240339,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "llm_policy_calls": 383,
+      "invalid_responses": 0,
+      "input_tokens": 1328998,
+      "output_tokens": 9114,
+      "reward_components": {
+        "action_cost": -75,
+        "RIA": -752
+      },
+      "episode_path": "research_outputs/b0-unseen-reds-20261204-mx8luv6t/impact/runs/hybrid-impact/episode-0001.json",
+      "episode_sha256": "dd293cac351821a33d26c18638e1b211e7a742a27447e8f0b14155f6918b8af7",
+      "trace_sha256": "4137616b8a57b8694d27ea42824fff1b4805cc4b1b5ed73c08b7ff5a9f0b0832"
+    },
+    {
+      "red": "degrade",
+      "seed": 2026120600,
+      "episode_id": 0,
+      "joint_return": -436.0,
+      "sample_status": "completed_real_qwen",
+      "execution_time_s": 684.7756503857672,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "llm_policy_calls": 387,
+      "invalid_responses": 0,
+      "input_tokens": 1314587,
+      "output_tokens": 9164,
+      "reward_components": {
+        "action_cost": -82,
+        "LWF": -354
+      },
+      "episode_path": "research_outputs/b0-unseen-reds-20261204-mx8luv6t/degrade/runs/hybrid-degrade/episode-0000.json",
+      "episode_sha256": "a811ed73cc8c428409b23797c30da6021a69309c1ef8a915f3cbce1e6f005c25",
+      "trace_sha256": "0deb8f0d729f7acefb7646d5ac320adafddc631afafd4a2e937898c91bc7c2f7"
+    },
+    {
+      "red": "degrade",
+      "seed": 2026120601,
+      "episode_id": 1,
+      "joint_return": -369.0,
+      "sample_status": "completed_real_qwen",
+      "execution_time_s": 693.6866812109947,
+      "joint_transitions": 499,
+      "scored_transitions": 498,
+      "llm_policy_calls": 395,
+      "invalid_responses": 0,
+      "input_tokens": 1331028,
+      "output_tokens": 9347,
+      "reward_components": {
+        "action_cost": -58,
+        "LWF": -311
+      },
+      "episode_path": "research_outputs/b0-unseen-reds-20261204-mx8luv6t/degrade/runs/hybrid-degrade/episode-0001.json",
+      "episode_sha256": "87444066e8f248d27a634cf98c103a456f033e8b645a768c1022364cfaa03d3f",
+      "trace_sha256": "54ee657ba1b9a22443a46e9d4e02cded365c9e4a1642aba5456dd163adbaef23"
+    }
+  ],
+  "prior_baseline_performance": [
+    {
+      "version": "cage4-acd-parity-v1",
+      "composition": "hybrid",
+      "red": "finite",
+      "interface": {
+        "action_contract": "explicit_zone_pair_v1",
+        "behavior_context": "evidence_v1",
+        "communication": "paper_projected_keep",
+        "communication_encoder": "acd_original_v1",
+        "profile": "controlled-comparison",
+        "skip_busy_policy": true
+      },
+      "n": 2,
+      "generation": {
+        "max_tokens": 192,
+        "temperature": 1.0
+      },
+      "implementation_manifest_sha256": "a759949145b65d75114bab2cd5b71893df51b29d98a81cbb03bccfd458a036f7",
+      "seeds": [
+        1509568777,
+        1932869656
+      ],
+      "returns": [
+        -257.0,
+        -191.0
+      ],
+      "mean_return": -224.0,
+      "sample_stdev": 46.66904755831214,
+      "mean_episode_seconds": 696.5282382353907
+    },
+    {
+      "version": "cage4-skillpro-one-gpu-pilot-n2",
+      "composition": "hybrid",
+      "red": "finite",
+      "interface": {
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "skip_busy_policy": true
+      },
+      "n": 2,
+      "generation": {
+        "max_tokens": 192,
+        "temperature": 1.0
+      },
+      "implementation_manifest_sha256": "33e0209ff4453f8248a16f1bf7b9dd487c63e298b68801a94e71ec4cfb351cc0",
+      "seeds": [
+        201000,
+        201001
+      ],
+      "returns": [
+        -232.0,
+        -209.0
+      ],
+      "mean_return": -220.5,
+      "sample_stdev": 16.263455967290593,
+      "mean_episode_seconds": 678.5927967805183
+    },
+    {
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "aggressive",
+      "interface": {
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "skip_busy_policy": true
+      },
+      "n": 1,
+      "generation": {
+        "max_tokens": 192,
+        "temperature": 1.0
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seeds": [
+        215000
+      ],
+      "returns": [
+        -277.0
+      ],
+      "mean_return": -277.0,
+      "sample_stdev": null,
+      "mean_episode_seconds": 663.7298517590389
+    },
+    {
+      "version": "cage4-support-shift-v1-fixed-update",
+      "composition": "hybrid",
+      "red": "finite",
+      "interface": {
+        "action_contract": "explicit",
+        "behavior_context": "evidence_v1",
+        "communication": "paper_projected_keep",
+        "communication_encoder": "legacy_local_v1",
+        "profile": "controlled-comparison",
+        "skip_busy_policy": true
+      },
+      "n": 2,
+      "generation": {
+        "max_tokens": 192,
+        "temperature": 1.0
+      },
+      "implementation_manifest_sha256": "25889429bfe0b4d70a80447ff9a99128df5c8b8c3f2d23b3aefa5cd58b0bca8a",
+      "seeds": [
+        211000,
+        211001
+      ],
+      "returns": [
+        -184.0,
+        -144.0
+      ],
+      "mean_return": -164.0,
+      "sample_stdev": 28.284271247461902,
+      "mean_episode_seconds": 674.4939798584674
+    }
+  ],
+  "verified_unique_traces_before": 37,
+  "verified_unique_traces_after": 43,
+  "retained_completed_record_count": 57,
+  "same_trace_record_count": 14,
+  "unique_trace_stage_counts": {
+    "eval": 35,
+    "train": 8
+  },
+  "baseline_completed_counts": {
+    "degrade": 2,
+    "impact": 2,
+    "stealthy": 2,
+    "finite": 6,
+    "aggressive": 1
+  },
+  "gpu_assignments": {
+    "stealthy": {
+      "index": 0,
+      "name": "NVIDIA RTX A5000",
+      "used_memory_mib": 17798,
+      "port": 8418
+    },
+    "impact": {
+      "index": 1,
+      "name": "NVIDIA RTX A5000",
+      "used_memory_mib": 17812,
+      "port": 8419
+    },
+    "degrade": {
+      "index": 2,
+      "name": "NVIDIA RTX A5000",
+      "used_memory_mib": 17434,
+      "port": 8420
+    }
+  },
+  "gpu_occupied_seconds_by_red": {
+    "stealthy": 1405.1348423957825,
+    "impact": 1385.4392342567444,
+    "degrade": 1390.6272768974304
+  },
+  "gpu_occupied_hours": 1.1614448204305436,
+  "config_sha256": {
+    "stealthy": "6bd3c561b5e421e7d62155394aeff968300586f7042e25fc58b129da2595ebd0",
+    "impact": "be0dbc8af31d777247db3ae24937a68e29ac2adf20b25b84e8f847645da73f09",
+    "degrade": "93ea81ea9d7dabb6f13f3bcae49e501d5f0a628fbba8ac0c4008c1db0d6a6394"
+  },
+  "cleanup": {
+    "stealthy": {
+      "all_owned_resources_released": true,
+      "cleanup_sha256": "9466653d661af12b983199620133e4768c04c317db0a337eaad9fcb1128bc9c6",
+      "initial_cleanup_sha256": "18fe2a5311408421b09007f6fc13aec1404515ebf63d4b30bba5d0b2ab3e1d36",
+      "process_stop_statuses": {
+        "already_stopped": 1,
+        "stopped": 1
+      },
+      "initial_snapshot_resources_released": false,
+      "post_exit_recheck_resources_released": true
+    },
+    "impact": {
+      "all_owned_resources_released": true,
+      "cleanup_sha256": "feaae8c8bc5e497eb7e3a70de8fa9b2cf6ae63f11f61fd44f549059063939549",
+      "initial_cleanup_sha256": "eeee8f58cc753700ab2030a04b2341b9ef9fe93411de47f0a718e33feefd856a",
+      "process_stop_statuses": {
+        "already_stopped": 1,
+        "stopped": 1
+      },
+      "initial_snapshot_resources_released": false,
+      "post_exit_recheck_resources_released": true
+    },
+    "degrade": {
+      "all_owned_resources_released": true,
+      "cleanup_sha256": "b81ef368f5ae68c851cc98f1d102a3d37e976074908c3457cff212d5ea724c44",
+      "initial_cleanup_sha256": "a5e35c1e4afc676a1273235d3ee55320c68617f3e94ff23383b40fc4eeb64eb9",
+      "process_stop_statuses": {
+        "already_stopped": 1,
+        "stopped": 1
+      },
+      "initial_snapshot_resources_released": false,
+      "post_exit_recheck_resources_released": true
+    }
+  },
+  "remaining_task_gpu_processes": [],
+  "assets_verification_passed": true,
+  "limitations": [
+    "Two seeds per new Red; no population-level success-rate claim.",
+    "Historical prompt/encoder versions are reported separately.",
+    "Training and candidate-validation records are not final test episodes.",
+    "Same-trace records remain in the ledger and are not additional unique scenarios.",
+    "Public KEEP communication projection; paper absolute scores are not reproduced."
+  ],
+  "implementation_verification": {
+    "file_checks": 678,
+    "all_three_model_identities_match": true,
+    "inference_code_changed": false
+  },
+  "model_assets_files_verified": 24,
+  "model_assets_verification_sha256": "aba78e6ed840cee5fed1730a1a9e4aa79f5c7554a45eaee543db6969ba8dac3a",
+  "final_gpu_state_sha256": "a5bcc89af2589207ed745bb906a510137e3e8ba0869888d2091f0ef96c016096",
+  "final_gpu_memory": [
+    {
+      "index": 0,
+      "name": "NVIDIA RTX A5000",
+      "used_mib": 15,
+      "free_mib": 24124
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA RTX A5000",
+      "used_mib": 15,
+      "free_mib": 24124
+    },
+    {
+      "index": 2,
+      "name": "NVIDIA RTX A5000",
+      "used_mib": 15,
+      "free_mib": 24124
+    },
+    {
+      "index": 3,
+      "name": "NVIDIA RTX A5000",
+      "used_mib": 15,
+      "free_mib": 24124
+    }
+  ]
+}

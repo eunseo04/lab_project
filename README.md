@@ -8,6 +8,36 @@
 
 2026-12-04 현재 실행 가능한 비교군은 **B0·B1·B4**다. B2·B3 및 B3-no-support/파생 변형은 실행 설정과 CLI에서 제거했다. `acd-qwen3-8b.yaml`의 기본 구성은 **LLM 5개**, B0의 기본 구성은 **KEEP 4개 + LLM 1개**다. [현재 설정·제거 범위·새 B0 실행 상태](docs/active_experiments_20261204.md)를 참고한다. 아래 과거 B2/B3 실측·분석 기록은 읽기 전용 이력이다.
 
+## 2026-12-04 B0 새 공격자 6회 실측 완료
+
+GPU 확보 후 Qwen3-8B BF16 + KEEP 4개의 B0로 기존에 측정하지 않은 Stealthy·Impact·DegradeService를 새 시드 2026120600·2026120601로 각각 2회 측정했다. 500 nominal-step, 실제 499 joint transition, 공식 채점 498 transition 조건이다.
+
+| Red | N | 시드 2026120600 보상 | 시드 2026120601 보상 | 평균 공동 보상 | 표본 SD | 평균 초/episode |
+|---|---:|---:|---:|---:|---:|---:|
+| Stealthy | 2 | -143 | -110 | -126.5 | 23.33 | 694.41 |
+| Impact | 2 | -1205 | -827 | -1016.0 | 267.29 | 685.77 |
+| DegradeService | 2 | -436 | -369 | -402.5 | 47.38 | 689.23 |
+
+### 기존·신규 B0 에피소드 목록
+
+| 구분 | Red | 시드 | 공동 보상 | 설정 버전 |
+|---|---|---:|---:|---|
+| 기존 | Aggressive | 215000 | -277 | cage4-support-shift-v1-fixed-update |
+| 기존 | FiniteState | 201000 | -232 | cage4-skillpro-one-gpu-pilot-n2 |
+| 기존 | FiniteState | 201001 | -209 | cage4-skillpro-one-gpu-pilot-n2 |
+| 기존 | FiniteState | 211000 | -184 | cage4-support-shift-v1-fixed-update |
+| 기존 | FiniteState | 211001 | -144 | cage4-support-shift-v1-fixed-update |
+| 기존 | FiniteState | 1509568777 | -257 | cage4-acd-parity-v1 |
+| 기존 | FiniteState | 1932869656 | -191 | cage4-acd-parity-v1 |
+| 신규 | DegradeService | 2026120600 | -436 | cage4-acd-parity-v1 |
+| 신규 | DegradeService | 2026120601 | -369 | cage4-acd-parity-v1 |
+| 신규 | Impact | 2026120600 | -1205 | cage4-acd-parity-v1 |
+| 신규 | Impact | 2026120601 | -827 | cage4-acd-parity-v1 |
+| 신규 | Stealthy | 2026120600 | -143 | cage4-acd-parity-v1 |
+| 신규 | Stealthy | 2026120601 | -110 | cage4-acd-parity-v1 |
+
+기존 설정 버전별 점수는 합산하지 않는다. [상세 검증·측정 조건·전체 이력](docs/b0_unseen_reds_20261204.md)과 [전체 episode ledger CSV](artifacts/b0-unseen-reds-20261204/episode_ledger.csv)에 다른 정책의 과거 train/eval/후보 검증 및 동일 trace 재사용 여부도 기록했다. 측정 후 작업에서 사용한 GPU 프로세스와 포트의 해제를 확인했다.
+
 ## 비교 실험군
 
 | 군 | 구성 | 내부 arm |
