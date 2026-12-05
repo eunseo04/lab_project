@@ -1,9 +1,15 @@
-backend: "openai"
+backend: "huggingface"
 model_name: "Qwen/Qwen3-8B"
+load_in_8bit: False
+torch_dtype: "bfloat16"
+share_model: True
 batch_size: 1
 seed: 42069
 episodes: 1000
 generate:
   max_new_tokens: 32
-  max_length: 1024
+  # Reserve 32 output tokens inside Qwen3-8B's 40960-token context.
+  max_length: 40928
+  do_sample: True
+  top_p: 1.0
   temperature: 0.9
